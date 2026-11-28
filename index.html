@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper Song — AI products for enterprise operations</title>
+<meta name="description" content="Jasper Song builds AI products for enterprise operations — in the field, not the lab. Channel-sales analytics, multi-agent analysts with a provenance gate, and price intelligence across Latin America.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaspersong.com/">
+<meta property="og:title" content="Jasper Song — AI products for enterprise operations">
+<meta property="og:description" content="In the field, not the lab. Eval-driven AI products: answer accuracy 15% → 95%, fabricated numbers 11 → 0.">
+<meta property="og:image" content="https://jaspersong.com/assets/salesboard-psi.jpg">
+<meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>
+  /* 首屏前定好主题与语言，避免闪烁；存储不可用时退回系统设置 */
+  (function () {
+    var d = document.documentElement, t = null, l = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('js-theme'); l = localStorage.getItem('js-lang'); } catch (e) {}
+    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    if (!l) l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+    d.setAttribute('data-lang', l);
+    d.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#work" data-i18n="nav.skip">Skip to work</a>
+
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Jasper Song — home">
+      <span class="brand-mark" aria-hidden="true">J<i>s</i></span>
+      <span class="brand-name">Jasper Song</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#method" data-i18n="nav.method">Method</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle color theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="kicker mono reveal" data-i18n="hero.kicker">AI product builder · Latin America</p>
+      <h1 class="hero-title reveal" data-i18n="hero.title">I build AI products for enterprise operations — <em>in the field, not the lab.</em></h1>
+      <p class="hero-sub reveal" data-i18n="hero.sub">Channel-sales category lead in consumer electronics across Latin America. Every product here began as one of my own team's weekly pains — then shipped, got measured, and was hardened like a real product.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-solid" href="#work" data-i18n="hero.cta1">See the work</a>
+        <a class="btn btn-ghost" href="https://github.com/lucasopsioi" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <figure class="gate reveal" aria-labelledby="gateCap">
+      <div class="gate-head">
+        <span class="gate-dot" aria-hidden="true"></span>
+        <span class="mono tiny" data-i18n="gate.label">Provenance gate — live demo</span>
+        <span class="pill mono" data-i18n="gate.synthetic">synthetic data</span>
+      </div>
+      <div class="gate-q">
+        <span class="q-tag mono" aria-hidden="true">Q</span>
+        <p data-i18n="gate.q">Compare Mexico's tablet sell-out with inventory and days-of-stock, and flag the risks.</p>
+      </div>
+      <ol class="gate-answer" id="gateAnswer" aria-live="polite"></ol>
+      <div class="gate-log mono" id="gateLog" aria-hidden="true"></div>
+      <div class="gate-foot">
+        <span class="mono tiny" id="gateTally">—</span>
+        <button type="button" class="link-btn mono tiny" id="gateReplay" data-i18n="gate.replay">↻ Replay</button>
+      </div>
+      <figcaption id="gateCap" class="gate-cap" data-i18n="gate.cap">Every number in an answer must trace back to a real tool return from this session. Anything that can't is replaced with “?” — blocked at the door, not warned about.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Proof strip ============ -->
+  <section class="wrap proof" aria-label="Key results">
+    <div class="proof-cell reveal">
+      <div class="proof-num">15<small>%</small><span class="arrow">→</span>95<small>%</small></div>
+      <p data-i18n="proof.1">Answer accuracy on a fixed 30-question golden set, human-reviewed on every run</p>
+    </div>
+    <div class="proof-cell reveal">
+      <div class="proof-num">11<span class="arrow">→</span><span class="zero">0</span></div>
+      <p data-i18n="proof.2">Red-line errors — fabricated numbers — holding at zero across two model vendors</p>
+    </div>
+    <div class="proof-cell reveal">
+      <div class="proof-num">170</div>
+      <p data-i18n="proof.3">Tagged builds of the flagship. Each one shipped, none of them a demo</p>
+    </div>
+    <div class="proof-cell reveal">
+      <div class="proof-num">695</div>
+      <p data-i18n="proof.4">Self-tests run against the exact engine code the simulator ships</p>
+    </div>
+  </section>
+
+  <!-- ============ Work ============ -->
+  <section class="section wrap" id="work">
+    <header class="sec-head reveal">
+      <span class="sec-no mono">01</span>
+      <span class="sec-kicker mono" data-i18n="work.kicker">Selected work</span>
+      <h2 class="sec-title" data-i18n="work.title">Products that started as a weekly pain.</h2>
+    </header>
+
+    <article class="flagship reveal">
+      <div class="flag-copy">
+        <div class="tags mono"><span data-i18n="tag.flagship">Flagship</span><span>Electron</span><span data-i18n="tag.multiagent">Multi-agent</span></div>
+        <h3 class="flag-title">Salesboard</h3>
+        <p class="flag-lede" data-i18n="sb.lede">An AI analyst over 15 channel-sales boards — built by the person who ran the channel.</p>
+        <ul class="facts">
+          <li><b>9</b><span data-i18n="sb.f1">domain-expert agents, each with a locked metric card and a whitelist of read-only data tools</span></li>
+          <li><b>15</b><span data-i18n="sb.f2">boards over one engine: PSI, inventory, finance vs. budget, pricing, roadmap &amp; launch</span></li>
+          <li><b>2</b><span data-i18n="sb.f3">runtimes — a cloud API or fully on-device open-source models, so sensitive data can stay on the laptop</span></li>
+        </ul>
+        <a class="link-arrow" href="https://github.com/lucasopsioi/salesboard" target="_blank" rel="noopener"><span data-i18n="sb.link">Read the case study</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-i18n="sb.shot">Salesboard · PSI analytics · synthetic data</span></div>
+        <img src="assets/salesboard-psi.jpg" width="1600" height="857" loading="lazy" decoding="async" alt="Salesboard PSI analytics board: monthly sell-out stacked by product series, with range statistics on the left. Synthetic demo data." data-i18n-alt="sb.alt">
+      </figure>
+
+      <div class="pipeline">
+        <p class="pipe-title mono" data-i18n="pipe.title">Trust architecture — correctness enforced in code, not requested in prompts</p>
+        <ol>
+          <li><span class="mono pipe-no">01</span><h4 data-i18n="pipe.1h">Metric governance</h4><p data-i18n="pipe.1p">Formulas and aggregation red-lines locked into every agent's card. Inventory snapshots are never summed across periods.</p></li>
+          <li><span class="mono pipe-no">02</span><h4 data-i18n="pipe.2h">Tools do the math</h4><p data-i18n="pipe.2p">Sums, shares and totals come from the data tools, never the model.</p></li>
+          <li><span class="mono pipe-no">03</span><h4 data-i18n="pipe.3h">Guarded inputs</h4><p data-i18n="pipe.3p">Filters are validated against the live dimension dictionary; mistakes come back as readable errors the model can fix.</p></li>
+          <li class="pipe-gate"><span class="mono pipe-no">04</span><h4 data-i18n="pipe.4h">Provenance gate</h4><p data-i18n="pipe.4p">Every number is traced to a real tool return. Untraceable ones become “?”.</p></li>
+        </ol>
+      </div>
+    </article>
+
+    <div class="grid">
+      <article class="card card-wide reveal">
+        <div class="card-copy">
+          <span class="card-no mono">02</span>
+          <h3 data-i18n="pi.title">LatAm Price Intelligence</h3>
+          <p data-i18n="pi.body">A resident multi-agent pipeline: public retail listings across six countries → LLM cleaning with an audit harness → dictionary-guarded matching → price boards and a daily Telegram briefing.</p>
+          <p class="meta mono" data-i18n="pi.meta">22 brands · ~30 channels · 6 countries · unattended daily</p>
+          <a class="link-arrow" href="https://github.com/lucasopsioi/latam-price-intel" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="shot shot-sm">
+          <img src="assets/price-intel-board.jpg" width="1400" height="962" loading="lazy" decoding="async" alt="Price board: price bands per brand in one country and a discount heat map across six countries. Fictional brands." data-i18n-alt="pi.alt">
+        </figure>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-no mono">03</span>
+        <h3 data-i18n="psi.title">PSI Simulator</h3>
+        <p data-i18n="psi.body">A single-file sell-in / sell-out / inventory simulator with replenishment and rounding rules. Flags where stock-outs or overstock will land before a purchase order is committed.</p>
+        <p class="meta mono" data-i18n="psi.meta">90 tagged builds · 695 self-tests · zero install</p>
+        <a class="link-arrow" href="https://github.com/lucasopsioi/psi-simulator" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-no mono">04</span>
+        <h3>PPTX → AI Text</h3>
+        <p data-i18n="pptx.body">Decks become position-aware structured text, so an LLM reproduces the layout instead of hallucinating one.</p>
+        <p class="meta mono" data-i18n="pptx.meta">One HTML file · nothing leaves your machine</p>
+        <a class="link-arrow" href="https://github.com/lucasopsioi/pptx-to-ai-text" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card-no mono">05</span>
+        <h3>Doc → AI Text</h3>
+        <p data-i18n="doc.body">The same idea for PDFs and Outlook mail: pages and message bodies serialized with position and formatting metadata.</p>
+        <p class="meta mono" data-i18n="doc.meta">PDF · PPTX · MHT · 261 assertions</p>
+        <a class="link-arrow" href="https://github.com/lucasopsioi/doc-to-ai-text" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Method ============ -->
+  <section class="section section-alt" id="method">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-no mono">02</span>
+        <span class="sec-kicker mono" data-i18n="method.kicker">How I work</span>
+        <h2 class="sec-title" data-i18n="method.title">Measured, not vibed.</h2>
+      </header>
+
+      <div class="method">
+        <figure class="eval reveal" aria-labelledby="evalCap">
+          <div class="eval-head">
+            <span class="mono tiny" data-i18n="eval.head">Salesboard · same 30 questions · human-reviewed grading</span>
+          </div>
+          <div class="eval-legend mono tiny">
+            <span><i class="sw sw-pass"></i><span data-i18n="eval.pass">Over the bar</span></span>
+            <span><i class="sw sw-fail"></i><span data-i18n="eval.fail">Below the bar</span></span>
+          </div>
+          <div class="eval-plot" id="evalPlot">
+            <div class="eval-bar-line" aria-hidden="true"><span class="mono" data-i18n="eval.bar">release bar · 80%, zero red lines</span></div>
+          </div>
+          <div class="eval-redrow" id="evalRed" aria-hidden="true"></div>
+          <p class="eval-readout" id="evalReadout" aria-live="polite"></p>
+          <figcaption id="evalCap" class="eval-cap" data-i18n="eval.cap">Answer accuracy by evaluation run. Bottom row: red-line errors — answers containing a fabricated number. Tap a bar for the change behind it.</figcaption>
+        </figure>
+
+        <div class="principles">
+          <div class="principle reveal">
+            <h3 data-i18n="pr.1h">Evaluation before vibes</h3>
+            <p data-i18n="pr.1p">A golden set with severity grading: a fabricated number is a red line; an honest “not in the data” is not. Guardrail behavior varied by up to 40 points between identical runs — so single-run evals never certify anything.</p>
+          </div>
+          <div class="principle reveal">
+            <h3 data-i18n="pr.2h">Mechanisms over prompts</h3>
+            <p data-i18n="pr.2p">Prompts plateau where determinism is required. The fixes that held were mechanisms: validated inputs, tool-side arithmetic, and a gate on every number in the answer.</p>
+          </div>
+          <div class="principle reveal">
+            <h3 data-i18n="pr.3h">Trust is a product feature</h3>
+            <p data-i18n="pr.3p">Dual runtime — cloud or fully on-device — because the people I build for won't paste sensitive data into a cloud model. An AI tool nobody dares to use has zero accuracy by definition.</p>
+          </div>
+          <div class="suites reveal">
+            <p class="mono tiny" data-i18n="suites.head">Since release 150, analysis lives in a deterministic layer. Code-graded suites:</p>
+            <ul>
+              <li><b>30/30</b><span data-i18n="suites.1">complex analysis</span></li>
+              <li><b>52/54</b><span data-i18n="suites.2">composite questions</span></li>
+              <li><b>55/56</b><span data-i18n="suites.3">strategy &amp; outlook</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section class="section wrap" id="about">
+    <header class="sec-head reveal">
+      <span class="sec-no mono">03</span>
+      <span class="sec-kicker mono" data-i18n="about.kicker">About</span>
+    </header>
+    <div class="about">
+      <blockquote class="about-quote reveal">
+        <p data-i18n="about.quote">“I ran this workflow for years as a channel-sales category lead across Latin America. This product is how I automated myself.”</p>
+      </blockquote>
+      <div class="about-copy reveal">
+        <p data-i18n="about.p1">My day job is channel sales for consumer electronics across a dozen Latin American countries: pricing approvals, demand and inventory planning, sell-out analytics. The rules are tribal — three definitions of days-of-stock, rates that must never be averaged, channels where a missing week means “not reported”, not zero — so generic BI tools produce confidently wrong numbers.</p>
+        <p data-i18n="about.p2">So I build the tools myself, on my own time and equipment, and run them like products: versioned, tested, evaluated, and used every week by the people they were built for.</p>
+        <dl class="about-list">
+          <div><dt class="mono tiny" data-i18n="about.focus">Focus</dt><dd data-i18n="about.focusv">Multi-agent analysts · evaluation harnesses · data pipelines · field-ready desktop tools</dd></div>
+          <div><dt class="mono tiny" data-i18n="about.stack">Stack</dt><dd>Electron · Node.js · Python · FastAPI · SQLite · OpenAI-compatible APIs · on-device GGUF models</dd></div>
+          <div><dt class="mono tiny" data-i18n="about.base">Based in</dt><dd data-i18n="about.basev">Latin America</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact-in reveal">
+      <span class="sec-no mono">04</span>
+      <h2 class="contact-title" data-i18n="contact.title">Operations deserve better tools. <em>Let's talk.</em></h2>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:hello@jaspersong.com"><span class="mono tiny" data-i18n="contact.email">Email</span><span class="cl-val">hello@jaspersong.com</span></a>
+        <a class="contact-link" href="https://github.com/lucasopsioi" target="_blank" rel="noopener"><span class="mono tiny">GitHub</span><span class="cl-val">github.com/lucasopsioi <span aria-hidden="true">↗</span></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>© 2026 Jasper Song</p>
+    <p class="mono tiny" data-i18n="foot.note">All projects are personal work on personal equipment — no employer code or data. Demo datasets are fictional and reproducible from fixed seeds. Published for learning and demonstration only.</p>
+  </div>
+</footer>
+
+<script src="main.js?v=4" defer></script>
+</body>
+</html>
