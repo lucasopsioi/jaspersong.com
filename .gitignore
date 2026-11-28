@@ -1,3 +1,3 @@
-# 本地交接文档不公开
+# Local handoff notes stay private
 *.local.md
 .DS_Store
