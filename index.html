@@ -8,10 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaspersong.com/">
 <meta property="og:title" content="Jasper Song — Every answer, accounted for.">
-<meta property="og:description" content="AI products that do the math, cite the source, and refuse to guess. Accuracy 15% → 95%. Invented figures 11 → 0.">
+<meta property="og:description" content="AI products that do the math, cite the source, and refuse to guess.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=23">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -23,8 +23,9 @@
     <div class="gnav-links">
       <a href="#work">Highlights</a>
       <a href="#salesboard">Salesboard</a>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#competition">Competition</a>
       <a href="#method">Method</a>
-      <a href="#more">Projects</a>
       <a href="#about">About</a>
     </div>
     <a class="gnav-cta" href="#contact">Contact</a>
@@ -34,53 +35,59 @@
 <main id="top">
   <!-- ================= Hero ================= -->
   <section class="hero">
-    <div class="wrap center">
-      <p class="eyebrow reveal">Jasper Song</p>
-      <h1 class="hero-title reveal">Every answer,<br><span class="grad">accounted for.</span></h1>
-      <p class="hero-sub reveal">I design and ship AI for the people who run sales and supply. Tools that do the math, cite the source, and refuse to guess.</p>
-      <div class="cta-row reveal">
+    <div class="wrap center hero-copy">
+      <p class="eyebrow intro" style="--d:0">Jasper Song</p>
+      <h1 class="hero-title intro" style="--d:1">Every answer,<br><span class="grad">accounted for.</span></h1>
+      <p class="hero-sub intro" style="--d:2">I design and ship AI for the people who run sales and supply. Tools that do the math, cite the source, and refuse to guess.</p>
+      <div class="cta-row intro" style="--d:3">
         <a class="btn-pill" href="#work">Explore the work</a>
         <a class="link-more" href="https://github.com/lucasopsioi" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">›</span></a>
       </div>
     </div>
 
-    <figure class="device reveal" aria-labelledby="deviceCap">
-      <div class="device-screen">
-        <div class="app">
-          <div class="app-bar" aria-hidden="true">
-            <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
-            <span class="app-title">Salesboard</span>
-          </div>
-          <div class="app-body">
-            <aside class="app-side" aria-hidden="true">
-              <p class="side-h">Boards</p>
-              <span class="side-i">Overview</span>
-              <span class="side-i">Sell-through</span>
-              <span class="side-i">Inventory</span>
-              <span class="side-i">Pricing</span>
-              <span class="side-i on">Analyst</span>
-            </aside>
-            <div class="app-main">
-              <div class="bubble">How is Mexico tracking this year? Any stock risks?</div>
-              <div class="answer">
-                <p class="answer-h"><span class="spark" aria-hidden="true"></span>Analyst</p>
-                <ol class="answer-list" id="gateAnswer" aria-live="polite"></ol>
-              </div>
+    <div class="device-stage" id="deviceStage">
+      <figure class="device" id="device" aria-labelledby="deviceCap">
+        <div class="device-screen">
+          <div class="app">
+            <div class="app-bar" aria-hidden="true">
+              <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+              <span class="app-title">Salesboard</span>
             </div>
-            <aside class="app-check" aria-label="Source check">
-              <p class="check-h">Source check</p>
-              <ul class="check-list" id="gateLog"></ul>
-              <div class="check-foot">
-                <p class="check-tally" id="gateTally">Checking…</p>
-                <button type="button" class="check-replay" id="gateReplay">Replay</button>
+            <div class="app-body">
+              <aside class="app-side" aria-hidden="true">
+                <p class="side-h">Boards</p>
+                <span class="side-i">Overview</span>
+                <span class="side-i">Sell-through</span>
+                <span class="side-i">Inventory</span>
+                <span class="side-i">Pricing</span>
+                <span class="side-i on">Analyst</span>
+              </aside>
+              <div class="app-main">
+                <div class="bubble" id="gateQ">How is Mexico tracking this year? Any stock risks?</div>
+                <div class="answer" id="gateA">
+                  <p class="answer-h"><span class="spark" aria-hidden="true"></span>Analyst</p>
+                  <div class="typing" id="gateTyping" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <ol class="answer-list" id="gateAnswer" aria-live="polite"></ol>
+                </div>
               </div>
-            </aside>
+              <aside class="app-check" aria-label="Source check">
+                <div class="check-top">
+                  <p class="check-h">Source check</p>
+                  <div class="check-progress" aria-hidden="true"><i id="gateBar"></i></div>
+                </div>
+                <ul class="check-list" id="gateLog"></ul>
+                <div class="check-foot">
+                  <p class="check-tally" id="gateTally">Waiting for an answer…</p>
+                  <button type="button" class="check-replay" id="gateReplay">Replay</button>
+                </div>
+              </aside>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="device-base" aria-hidden="true"></div>
-      <figcaption id="deviceCap" class="device-cap"><strong>No source, no number.</strong> Each figure is matched to the query that produced it. The rest never reach the page. Illustrative data.</figcaption>
-    </figure>
+        <div class="device-base" aria-hidden="true"></div>
+      </figure>
+      <p id="deviceCap" class="device-cap reveal"><strong>No source, no number.</strong> Each figure is matched to the query that produced it. The rest never reach the page. Sample data.</p>
+    </div>
   </section>
 
   <!-- ================= Highlights ================= -->
@@ -90,33 +97,33 @@
       <div class="bento">
         <article class="tile tile-a reveal">
           <p class="tile-label">Answer accuracy</p>
-          <p class="tile-num grad">95%</p>
+          <p class="tile-num grad"><span class="count" data-to="95">95</span>%</p>
           <p class="tile-text">Up from 15%. The same thirty questions, graded by hand, every round.</p>
           <div class="mini-bars" id="miniBars" aria-hidden="true"></div>
         </article>
-        <article class="tile tile-b reveal">
+        <article class="tile tile-b reveal" style="--d:1">
           <p class="tile-label">Invented figures</p>
-          <p class="tile-num">0</p>
+          <p class="tile-num"><span class="count" data-to="0" data-from="11">0</span></p>
           <p class="tile-text">Down from eleven. Still zero on a second vendor's model.</p>
         </article>
         <article class="tile reveal">
-          <p class="tile-num sm">170</p>
+          <p class="tile-num sm"><span class="count" data-to="170">170</span></p>
           <p class="tile-text">Releases of the flagship. Every one shipped.</p>
         </article>
-        <article class="tile reveal">
-          <p class="tile-num sm">695</p>
+        <article class="tile reveal" style="--d:1">
+          <p class="tile-num sm"><span class="count" data-to="695">695</span></p>
           <p class="tile-text">Tests run against the exact code that ships.</p>
         </article>
-        <article class="tile reveal">
+        <article class="tile reveal" style="--d:2">
           <svg class="tile-icon" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gi1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><rect x="10" y="21" width="28" height="20" rx="5" fill="none" stroke="url(#gi1)" stroke-width="3"/><path d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke="url(#gi1)" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="31" r="2.6" fill="url(#gi1)"/></svg>
           <p class="tile-mid">Private by default.</p>
           <p class="tile-text">Runs on a cloud API or entirely on the laptop. Sensitive data never has to leave.</p>
         </article>
         <article class="tile tile-e dark reveal">
           <div>
-            <p class="tile-label">Price intelligence</p>
-            <p class="tile-big">Six markets.<br>Twenty-two brands.<br><span class="grad">Every morning.</span></p>
-            <p class="tile-text">Public shelf prices, read and cross-checked by agents, distilled into one briefing before the day begins.</p>
+            <p class="tile-label">Competitive intelligence</p>
+            <p class="tile-big">Six markets.<br>Thirty retailers.<br><span class="grad">Every night.</span></p>
+            <p class="tile-text">Shelf prices, launches and promotions, read and reconciled by agents while the market sleeps.</p>
           </div>
           <div class="chips" aria-label="Markets covered">
             <span>MX</span><span>BR</span><span>CO</span><span>CL</span><span>PE</span><span>AR</span>
@@ -126,7 +133,7 @@
     </div>
   </section>
 
-  <!-- ================= Flagship ================= -->
+  <!-- ================= Salesboard ================= -->
   <section class="section black" id="salesboard">
     <div class="wrap center">
       <p class="eyebrow grad reveal">Salesboard</p>
@@ -136,13 +143,13 @@
     </div>
 
     <div class="wrap-wide">
-      <figure class="chart-tile reveal">
+      <figure class="chart-tile reveal" id="areaTile">
         <div class="chart-head">
           <p class="chart-title">Monthly sell-out, by series</p>
           <div class="chart-legend" id="areaLegend"></div>
         </div>
         <svg id="areaChart" viewBox="0 0 960 320" preserveAspectRatio="none" role="img" aria-label="Stacked area chart of monthly sell-out for three fictional product series"></svg>
-        <figcaption class="chart-cap">Illustrative data, generated from a fixed seed.</figcaption>
+        <figcaption class="chart-cap">Sample data, generated from a fixed seed.</figcaption>
       </figure>
 
       <div class="features">
@@ -151,20 +158,144 @@
           <h3>Fixed definitions.</h3>
           <p>Every metric is defined once and locked. No agent improvises a formula.</p>
         </div>
-        <div class="feature reveal">
+        <div class="feature reveal" style="--d:1">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="5"/><path d="M13 12h14M14 20h2M20 20h2M26 20h.1M14 27h2M20 27h2M26 27h.1"/></svg>
           <h3>Math by code.</h3>
           <p>Totals, shares and growth are computed by tools. The model never does arithmetic.</p>
         </div>
-        <div class="feature reveal">
+        <div class="feature reveal" style="--d:2">
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 8-5.6 14-13 17C12.6 33 7 27 7 19V9z"/><path d="M14 19l4.5 4.5L27 15"/></svg>
           <h3>Checked inputs.</h3>
           <p>Every filter is validated before a query runs. Mistakes come back in plain English.</p>
         </div>
-        <div class="feature reveal">
+        <div class="feature reveal" style="--d:3">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M16 15.5a4.5 4.5 0 1 1 6 4.2c-1.3.5-2 1.4-2 2.8v.5M20 28h.1"/></svg>
           <h3>A gate at the door.</h3>
           <p>Anything untraceable becomes “?”. Not flagged. Removed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Marketplace Analytics ================= -->
+  <section class="section gray" id="marketplace">
+    <div class="wrap center">
+      <p class="eyebrow grad reveal">Marketplace Analytics</p>
+      <h2 class="sec-title big reveal">The whole marketplace.<br>One clear view.</h2>
+      <p class="sec-sub reveal">Every consumer-electronics listing on Latin America's largest marketplace, distilled each night into share, price and momentum — by brand, by model, by country.</p>
+    </div>
+
+    <div class="wrap-wide">
+      <figure class="demo reveal" id="mkt" aria-label="Interactive marketplace analytics demo with sample data">
+        <div class="demo-bar">
+          <div class="seg" role="tablist" aria-label="View" id="mktView">
+            <button type="button" role="tab" aria-selected="true" data-v="share">Share</button>
+            <button type="button" role="tab" aria-selected="false" data-v="price">Price</button>
+            <button type="button" role="tab" aria-selected="false" data-v="models">Top models</button>
+          </div>
+          <div class="seg seg-sm" role="tablist" aria-label="Country" id="mktCountry">
+            <button type="button" role="tab" aria-selected="true" data-c="MX">MX</button>
+            <button type="button" role="tab" aria-selected="false" data-c="BR">BR</button>
+            <button type="button" role="tab" aria-selected="false" data-c="CO">CO</button>
+            <button type="button" role="tab" aria-selected="false" data-c="CL">CL</button>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><p class="kpi-l">Units, last 30 days</p><p class="kpi-v" id="kUnits">—</p></div>
+          <div class="kpi"><p class="kpi-l">Sales, USD</p><p class="kpi-v" id="kSales">—</p></div>
+          <div class="kpi"><p class="kpi-l">Average price</p><p class="kpi-v" id="kAsp">—</p></div>
+          <div class="kpi"><p class="kpi-l">Leader</p><p class="kpi-v" id="kLead">—</p></div>
+        </div>
+        <div class="demo-stage">
+          <div class="pane on" data-pane="chart">
+            <svg id="mktChart" viewBox="0 0 960 300" preserveAspectRatio="none" role="img" aria-label="Chart of sample marketplace data"></svg>
+            <div class="chart-x light" id="mktX" aria-hidden="true"></div>
+          </div>
+          <div class="pane" data-pane="models">
+            <table class="mtable" id="mktTable">
+              <thead><tr><th>Model</th><th>Brand</th><th class="r">Units</th><th class="r">Avg price</th><th class="r">vs last month</th><th class="spark-col">Trend</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="demo-foot">
+          <div class="legend" id="mktLegend"></div>
+          <p class="demo-note">Sample data. Brands, models and figures are fictional.</p>
+        </div>
+      </figure>
+
+      <div class="features light">
+        <div class="feature reveal">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>
+          <h3>Fresh by morning.</h3>
+          <p>New data lands overnight — deduplicated, reconciled and checked before anyone reads it.</p>
+        </div>
+        <div class="feature reveal" style="--d:1">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="32" rx="5"/><path d="M17 31h6"/></svg>
+          <h3>Made for the pocket.</h3>
+          <p>The same views on desktop, tablet and phone, delivered as an encrypted package per device.</p>
+        </div>
+        <div class="feature reveal" style="--d:2">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="13" height="13" rx="3"/><rect x="22" y="5" width="13" height="13" rx="3"/><rect x="5" y="22" width="13" height="13" rx="3"/><path d="M28.5 23v11M23 28.5h11"/></svg>
+          <h3>Your board, your way.</h3>
+          <p>Drag any field into any chart. Pivot, filter and save — no analyst in the loop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Competition HUB ================= -->
+  <section class="section black" id="competition">
+    <div class="wrap center">
+      <p class="eyebrow grad reveal">Competition HUB</p>
+      <h2 class="sec-title big reveal">See the whole shelf.<br>Every night.</h2>
+      <p class="sec-sub reveal">Thirty retailers across six countries, read while the market sleeps. Price moves, launches and promotions arrive as four decision boards and a weekly brief.</p>
+    </div>
+
+    <div class="wrap-wide">
+      <figure class="demo dark reveal" id="hub" aria-label="Interactive competition demo with sample data">
+        <div class="demo-bar">
+          <div class="seg dark" role="tablist" aria-label="Board" id="hubView">
+            <button type="button" role="tab" aria-selected="true" data-v="ladder">Price ladder</button>
+            <button type="button" role="tab" aria-selected="false" data-v="moves">Price moves</button>
+            <button type="button" role="tab" aria-selected="false" data-v="launch">Launch radar</button>
+          </div>
+          <p class="demo-ctx" id="hubCtx">TVs · Mexico · this week</p>
+        </div>
+        <div class="demo-stage tall">
+          <div class="pane on" data-pane="ladder"><div class="ladder" id="hubLadder"></div></div>
+          <div class="pane" data-pane="moves">
+            <svg id="hubChart" viewBox="0 0 960 320" preserveAspectRatio="none" role="img" aria-label="Sample price history of one model at four retailers"></svg>
+            <div class="chart-x" id="hubX" aria-hidden="true"></div>
+            <div class="legend dark" id="hubLegend"></div>
+          </div>
+          <div class="pane" data-pane="launch"><ul class="radar" id="hubRadar"></ul></div>
+        </div>
+        <div class="demo-foot">
+          <p class="demo-note">Sample data. Brands, models and retailers are fictional.</p>
+        </div>
+      </figure>
+
+      <div class="features">
+        <div class="feature reveal">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24M8 26h24"/><circle cx="14" cy="14" r="4"/><circle cx="26" cy="26" r="4"/></svg>
+          <h3>Like for like.</h3>
+          <p>Rivals are paired by tier and capability first, and by price second.</p>
+        </div>
+        <div class="feature reveal" style="--d:1">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9h26v17H17l-7 6v-6H7z"/><path d="M13 16h14M13 21h9"/></svg>
+          <h3>Ask in plain words.</h3>
+          <p>Every figure in the reply is tagged to the evidence it came from.</p>
+        </div>
+        <div class="feature reveal" style="--d:2">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="6" width="26" height="28" rx="4"/><path d="M13 14h14M13 20h14M13 26h9"/></svg>
+          <h3>A brief, not a backlog.</h3>
+          <p>The week's moves, condensed into a report people actually read.</p>
+        </div>
+        <div class="feature reveal" style="--d:3">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 8-5.6 14-13 17C12.6 33 7 27 7 19V9z"/><path d="M20 13v8M20 26h.1"/></svg>
+          <h3>Built to last the night.</h3>
+          <p>Resilient collectors, audited extraction and a dictionary that keeps model names straight.</p>
         </div>
       </div>
     </div>
@@ -211,66 +342,45 @@
           <h3>Trust the eval, not the demo.</h3>
           <p>Identical runs varied by as much as forty points. One good run proves nothing.</p>
         </div>
-        <div class="principle reveal">
+        <div class="principle reveal" style="--d:1">
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6"/><path d="M20 5v5M20 30v5M5 20h5M30 20h5M9.4 9.4l3.5 3.5M27.1 27.1l3.5 3.5M9.4 30.6l3.5-3.5M27.1 12.9l3.5-3.5"/></svg>
           <h3>Build mechanisms, not prompts.</h3>
           <p>Prompts plateau where precision is required. What lasted was validation, computation and the gate.</p>
         </div>
-        <div class="principle reveal">
+        <div class="principle reveal" style="--d:2">
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35s-12-7.5-12-17a7 7 0 0 1 12-4.9A7 7 0 0 1 32 18c0 9.5-12 17-12 17z"/></svg>
           <h3>Make it safe to use.</h3>
           <p>A tool nobody dares to use is zero percent accurate. Privacy and traceability come first.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ================= More work ================= -->
-  <section class="section gray" id="more">
-    <div class="wrap-wide">
-      <h2 class="sec-title reveal">More from the workbench.</h2>
-      <div class="cards">
-        <article class="card reveal">
-          <svg class="card-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><circle cx="28" cy="28" r="20" fill="none" stroke="url(#gc1)" stroke-width="3"/><path d="M8 28h40M28 8c6 6 8 13 8 20s-2 14-8 20c-6-6-8-13-8-20s2-14 8-20z" fill="none" stroke="url(#gc1)" stroke-width="3"/></svg>
-          <h3>LatAm Price Intelligence</h3>
-          <p>A tireless market watcher. Public shelf prices across six countries, read, reconciled and summarized every morning.</p>
-          <p class="card-meta">Python · FastAPI · SQLite</p>
-          <a class="link-more" href="https://github.com/lucasopsioi/latam-price-intel" target="_blank" rel="noopener">Learn more <span aria-hidden="true">›</span></a>
-        </article>
-        <article class="card reveal">
-          <svg class="card-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f0a"/><stop offset="1" stop-color="#ff375f"/></linearGradient></defs><path d="M28 7l18 10v22L28 49 10 39V17z" fill="none" stroke="url(#gc2)" stroke-width="3" stroke-linejoin="round"/><path d="M10 17l18 10 18-10M28 27v22" fill="none" stroke="url(#gc2)" stroke-width="3" stroke-linejoin="round"/></svg>
-          <h3>PSI Simulator</h3>
+      <article class="wide-card reveal">
+        <div>
+          <p class="tile-label">Also on the workbench</p>
+          <h3>Stockflow Simulator</h3>
           <p>Plan sell-in, sell-out and stock in a single file. See the stock-out before the purchase order goes out.</p>
           <p class="card-meta">90 releases · 695 tests · No install</p>
-          <a class="link-more" href="https://github.com/lucasopsioi/psi-simulator" target="_blank" rel="noopener">Learn more <span aria-hidden="true">›</span></a>
-        </article>
-        <article class="card reveal">
-          <svg class="card-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bf5af2"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect x="7" y="11" width="42" height="28" rx="5" fill="none" stroke="url(#gc3)" stroke-width="3"/><path d="M28 39v7M19 46h18M14 31l8-8 6 5 8-9" fill="none" stroke="url(#gc3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>PPTX → AI Text</h3>
-          <p>Slides, translated for machines. The layout survives the round trip, so models rebuild decks instead of reinventing them.</p>
-          <p class="card-meta">One HTML file · Works offline</p>
-          <a class="link-more" href="https://github.com/lucasopsioi/pptx-to-ai-text" target="_blank" rel="noopener">Learn more <span aria-hidden="true">›</span></a>
-        </article>
-        <article class="card reveal">
-          <svg class="card-icon" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64d2ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><path d="M14 6h20l10 10v32a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="none" stroke="url(#gc4)" stroke-width="3" stroke-linejoin="round"/><path d="M34 6v10h10M19 27h18M19 34h18M19 41h11" fill="none" stroke="url(#gc4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Doc → AI Text</h3>
-          <p>The same fidelity for PDFs and email. Structure, position and emphasis, intact.</p>
-          <p class="card-meta">PDF · PPTX · MHT</p>
-          <a class="link-more" href="https://github.com/lucasopsioi/doc-to-ai-text" target="_blank" rel="noopener">Learn more <span aria-hidden="true">›</span></a>
-        </article>
-      </div>
+          <a class="link-more" href="https://github.com/lucasopsioi/stockflow-simulator" target="_blank" rel="noopener">Learn more <span aria-hidden="true">›</span></a>
+        </div>
+        <svg class="flow-art" viewBox="0 0 320 180" aria-hidden="true">
+          <defs><linearGradient id="fa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2997ff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs>
+          <path d="M10 130 C60 130 70 60 120 60 S190 110 230 90 S290 40 310 40" fill="none" stroke="url(#fa)" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#e3e3e8"><rect x="20" y="140" width="22" height="30" rx="5"/><rect x="62" y="125" width="22" height="45" rx="5"/><rect x="104" y="110" width="22" height="60" rx="5"/><rect x="146" y="120" width="22" height="50" rx="5"/><rect x="188" y="100" width="22" height="70" rx="5"/><rect x="230" y="112" width="22" height="58" rx="5"/><rect x="272" y="92" width="22" height="78" rx="5"/></g>
+          <circle cx="230" cy="90" r="7" fill="#fff" stroke="#ff3b30" stroke-width="3"/>
+        </svg>
+      </article>
     </div>
   </section>
 
   <!-- ================= About ================= -->
-  <section class="section" id="about">
+  <section class="section gray" id="about">
     <div class="wrap">
       <p class="eyebrow-sm reveal">About</p>
       <p class="statement reveal">I run channel sales for consumer electronics across Latin America. <span>Pricing, planning and sell-out analysis run on unwritten rules — so off-the-shelf tools return confident, wrong answers.</span> So I build the tools myself, and hold them to the standard of a product.</p>
       <div class="facts">
-        <div class="reveal"><p class="fact-h">Focus</p><p>Agentic analytics, evaluation, data pipelines, and desktop tools built for the field.</p></div>
-        <div class="reveal"><p class="fact-h">Toolkit</p><p>Electron, Node.js, Python, FastAPI, SQLite, and language models in the cloud or on device.</p></div>
-        <div class="reveal"><p class="fact-h">Based in</p><p>Latin America.</p></div>
+        <div class="reveal"><p class="fact-h">Focus</p><p>Agentic analytics, evaluation, data pipelines, and desktop and mobile tools built for the field.</p></div>
+        <div class="reveal" style="--d:1"><p class="fact-h">Toolkit</p><p>Electron, Node.js, Python, FastAPI, SQLite, DuckDB, and language models in the cloud or on device.</p></div>
+        <div class="reveal" style="--d:2"><p class="fact-h">Based in</p><p>Latin America.</p></div>
       </div>
     </div>
   </section>
@@ -292,7 +402,7 @@
 <footer class="footer">
   <div class="wrap-wide">
     <p>Every project here is personal work, built on personal time and equipment. None contains employer code, data or product names.</p>
-    <p>Demo data across this site and its repositories is fictional and reproducible from fixed seeds. Shared for learning and demonstration only.</p>
+    <p>All data shown on this site is sample data, generated from fixed seeds. Brands, models, retailers and figures in the demos are fictional. Shared for learning and demonstration only.</p>
     <div class="footer-bottom">
       <span>Copyright © 2026 Jasper Song. All rights reserved.</span>
       <span>jaspersong.com</span>
@@ -300,6 +410,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=13" defer></script>
+<script src="main.js?v=23" defer></script>
 </body>
 </html>
