@@ -58,71 +58,6 @@
   onNav();
   if (!reduce) { measure(); current = target; device.style.setProperty('--p-inv', current.toFixed(4)); }
 
-  /* ---------- source-check demo ---------- */
-  var LINES = [
-    ['Sell-out year to date: ', 0, ' units, up ', 1, '.'],
-    ['Channel inventory: ', 2, ' units, or ', 3, ' of cover.'],
-    ['Tarpon holds ', 4, ' units against ', 5, ' sold — overstock risk.'],
-    ['Q4 sell-out projected at ', 6, ' units.']
-  ];
-  var NUMS = [
-    { v: '16,598', fn: 'sellout(MX, ytd)', ret: '16,598' },
-    { v: '53.1%', fn: 'yoy(MX, ytd) × 100', ret: '53.1%' },
-    { v: '4,379', fn: 'inventory(MX, channel)', ret: '4,379' },
-    { v: '51 days', fn: 'days_of_cover(MX)', ret: '51' },
-    { v: '793', fn: 'inventory(MX, Tarpon)', ret: '793' },
-    { v: '563', fn: 'sellout(MX, Tarpon, ytd)', ret: '563' },
-    { v: '21,400', fn: null }
-  ];
-  var gate = (function () {
-    var app = $('.app'), ans = $('#gateAnswer'), log = $('#gateLog'), tally = $('#gateTally'), bar = $('#gateBar');
-    var timers = [], started = false;
-    function later(ms, fn) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
-    function state(s) { app.classList.remove('demo-idle', 'demo-asked', 'demo-thinking'); if (s) app.classList.add(s); }
-    function build() {
-      ans.classList.remove('shown');
-      ans.innerHTML = LINES.map(function (line, i) {
-        return '<li style="--i:' + i + '">' + line.map(function (p) {
-          return typeof p === 'number' ? '<span class="num" data-n="' + p + '">' + NUMS[p].v + '</span>' : p;
-        }).join('') + '</li>';
-      }).join('');
-      log.innerHTML = '';
-      bar.style.transform = 'scaleX(0)';
-    }
-    function mark(i) {
-      var el = ans.querySelector('[data-n="' + i + '"]'), n = NUMS[i], li = document.createElement('li');
-      if (n.fn) {
-        el.className = 'num pass';
-        li.innerHTML = '<span class="ic">✓</span><span class="fn">' + n.fn + '</span><span class="val">' + n.ret + '</span>';
-      } else {
-        el.className = 'num blocked';
-        el.innerHTML = '<s>' + n.v + '</s>?';
-        li.className = 'bad';
-        li.innerHTML = '<span class="ic">✕</span><span class="fn">No source found</span><span class="val">Removed</span>';
-      }
-      log.appendChild(li);
-      bar.style.transform = 'scaleX(' + ((i + 1) / NUMS.length) + ')';
-    }
-    function verify(i) {
-      if (i >= NUMS.length) { tally.textContent = (NUMS.length - 1) + ' verified · 1 removed'; return; }
-      ans.querySelector('[data-n="' + i + '"]').className = 'num checking';
-      tally.textContent = 'Checking ' + (i + 1) + ' of ' + NUMS.length + '…';
-      later(620, function () { mark(i); verify(i + 1); });
-    }
-    function play() {
-      timers.forEach(clearTimeout); timers = [];
-      started = true; build(); state('demo-idle');
-      tally.textContent = 'Waiting for an answer…';
-      later(250, function () { state('demo-asked'); });
-      later(1000, function () { state('demo-thinking'); tally.textContent = 'Analyst is answering…'; });
-      later(2100, function () { state(null); requestAnimationFrame(function () { ans.classList.add('shown'); }); });
-      later(3000, function () { verify(0); });
-    }
-    build(); state('demo-idle');
-    $('#gateReplay').addEventListener('click', play);
-    return { play: play, started: function () { return started; } };
-  })();
-
   /* ---------- count-up numbers ---------- */
   function countUp(el) {
     var to = +el.getAttribute('data-to'), from = el.hasAttribute('data-from') ? +el.getAttribute('data-from') : 0;
@@ -403,7 +338,7 @@
     });
     segmented($('#mktCountry'), function (b) { country = b.getAttribute('data-c'); render(false); });
     svg.style.transition = 'opacity .45s cubic-bezier(.16,1,.3,1)';
-    return { start: function () { render(true); } };
+    return { start: function () { render(true); }, data: build, BRANDS: BRANDS, labels: labels };
   })();
 
   /* ---------- Competition HUB demo (sample data) ---------- */
@@ -474,7 +409,135 @@
       if (v === 'ladder') ladder(); else if (v === 'moves') moves(); else radar();
     }
     segmented($('#hubView'), function (b) { go(b.getAttribute('data-v')); });
-    return { start: function () { go('ladder'); } };
+    return { start: function () { go('ladder'); }, BR: BR, BANDS: BANDS, LADDER: LADDER, RADAR: RADAR };
+  })();
+
+  /* ---------- hero laptop: the three products on screen (sample data) ---------- */
+  var hero = (function () {
+    var display = $('#macDisplay'), canvas = $('#macCanvas'), cap = $('#heroCap');
+    var screens = $$('.screen', canvas);
+    var CAPS = [
+      '<strong>Salesboard.</strong> Channel analytics with an analyst that cites every figure.',
+      '<strong>LatAm HUB.</strong> Every rival’s shelf price, read nightly across six countries.',
+      '<strong>Marketplace.</strong> Share, price and momentum on Latin America’s largest marketplace.'
+    ];
+    function fit() { canvas.style.setProperty('--s', (display.clientWidth / 1440).toFixed(5)); }
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(display); else window.addEventListener('resize', fit);
+    fit();
+    function wbar(t, r) { return '<div class="wbar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span class="wt">' + t + '</span><span class="wr">' + r + '</span></div>'; }
+    function side(h, items, on) { return '<aside class="side"><p class="sh">' + h + '</p>' + items.map(function (t, i) { return '<span class="it' + (i === on ? ' on' : '') + '"><i></i>' + t + '</span>'; }).join('') + '</aside>'; }
+    function kc(l, to, o) {
+      o = o || {};
+      return '<div class="kc"><p class="l">' + l + '</p><p class="v" data-to="' + to + '" data-pre="' + (o.pre || '') + '" data-suf="' + (o.suf || '') + '" data-dec="' + (o.dec || 0) + '">' + (o.text || '0') + '</p>' +
+        (o.d ? '<p class="d' + (o.neg ? ' neg' : '') + '">' + o.d + '</p>' : '') + '</div>';
+    }
+    function spark(vals, color, w, h) {
+      var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      var pts = vals.map(function (v, i) { return [i * w / (vals.length - 1), h - 3 - (v - mn) / (mx - mn || 1) * (h - 6)]; });
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><path class="dl" pathLength="1" d="' + curve(pts) + '" fill="none" stroke="' + color + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    }
+
+    /* Salesboard */
+    (function () {
+      var r = rng(20260415), N = 11, W = 960, H = 300;
+      var S = [['Anchovy', '#2997ff', 640], ['Coral', '#7a5cff', 420], ['Marlin', '#e14bd6', 280]];
+      var rows = S.map(function (x, k) { return Array.from({ length: N }, function (_, i) { return x[2] * (1 + .06 * i * (k ? 1.2 : 1)) * (1 + .25 * Math.sin(i / 1.7)) * (.9 + r() * .2); }); });
+      var acc = new Array(N).fill(0), st = rows.map(function (row) { acc = acc.map(function (v, i) { return v + row[i]; }); return acc.slice(); });
+      var mx = Math.max.apply(null, st[2]) * 1.1;
+      function pt(v, i) { return [i * W / (N - 1), H - 6 - v / mx * (H - 16)]; }
+      var svg = grads('hs', S.map(function (x) { return x[1]; }), .9, .3) + gridLines(W, H, 10, 6, '#f0f0f3', 4);
+      for (var k = 2; k >= 0; k--) {
+        var up = st[k].map(pt), lo = (k ? st[k - 1] : new Array(N).fill(0)).map(pt);
+        svg += '<path class="da" d="' + band(up, lo) + '" fill="url(#hs' + k + ')"/><path class="dl" pathLength="1" d="' + curve(up) + '" fill="none" stroke="' + S[k][1] + '" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+      }
+      var DOC = [['Retail chains', 48], ['Carriers', 61], ['Online', 37], ['Distributors', 55], ['Open market', 72]];
+      var TOP = [['Anchovy', 7812, 41.2], ['Coral', 5203, 62.4], ['Marlin', 3583, 58.9]];
+      $('#scrSb').innerHTML = wbar('Salesboard', 'Mexico · Jan – Nov 2026 · sample data') +
+        '<div class="wbody">' + side('Boards', ['Overview', 'Sell-through', 'Inventory', 'Business review', 'Pricing', 'Roadmap', 'Analyst'], 0) +
+        '<div class="smain"><div class="shead"><h4>Overview</h4><span class="sub">All series</span><span class="ps"><span class="on">Month</span><span>Quarter</span><span>Year</span></span></div>' +
+        '<div class="k4">' + kc('Sell-out, year to date', 16598, { d: '+53.1% vs last year' }) + kc('Sell-in, year to date', 18240, { d: '+47.6% vs last year' }) +
+        kc('Channel inventory', 4379, { d: '−6.2% vs last month' }) + kc('Days of cover', 51, { suf: ' days', d: '−4 days vs last month' }) + '</div>' +
+        '<div class="grid-sb"><div class="col sb-left">' +
+        '<div class="cardx"><p class="ch">Monthly sell-out, by series<small>' + S.map(function (x) { return '<b><i style="background:' + x[1] + '"></i>' + x[0] + '</b>'; }).join('') + '</small></p><svg class="fill" viewBox="0 0 960 300" preserveAspectRatio="none">' + svg + '</svg></div>' +
+        '<div class="row2"><div class="cardx"><p class="ch">Days of cover, by channel</p>' + DOC.map(function (d) { return '<div class="hbar"><span>' + d[0] + '</span><span class="t"><i style="width:' + Math.round(d[1] / 80 * 100) + '%"></i></span><span class="n">' + d[1] + 'd</span></div>'; }).join('') + '</div>' +
+        '<div class="cardx"><p class="ch">Top series</p><table class="tbl"><tr><th>Series</th><th class="r">Sell-out</th><th class="r">YoY</th></tr>' + TOP.map(function (t) { return '<tr><td>' + t[0] + '</td><td class="r">' + fmt.format(t[1]) + '</td><td class="r up">+' + t[2] + '%</td></tr>'; }).join('') + '</table></div></div></div>' +
+        '<div class="cardx analyst"><p class="ch">Analyst</p><div class="q">How is Mexico tracking this year? Any stock risks?</div>' +
+        '<div class="a"><p class="ah"><span class="sp"></span>Answer</p><p>Sell-out year to date: <span class="chipn">16,598</span> units, up <span class="chipn">53.1%</span>.</p><p>Channel inventory: <span class="chipn">4,379</span> units, <span class="chipn">51 days</span> of cover.</p><p>Tarpon holds <span class="chipn">793</span> units against <span class="chipn">563</span> sold — overstock risk.</p><p>Q4 projected at <span class="chipn bad"><s>21,400</s>?</span> units.</p></div>' +
+        '<div class="vlist">' + [['sellout(MX, ytd)', '16,598'], ['yoy(MX, ytd) × 100', '53.1%'], ['inventory(MX, channel)', '4,379'], ['days_of_cover(MX)', '51'], ['inventory(MX, Tarpon)', '793'], ['sellout(MX, Tarpon, ytd)', '563']].map(function (v, i) { return '<div style="--i:' + i + '"><b>✓</b><code>' + v[0] + '</code><span>' + v[1] + '</span></div>'; }).join('') +
+        '<div class="x" style="--i:6"><b>✕</b><code>No source found</code><span>Removed</span></div></div></div>' +
+        '</div></div></div>';
+    })();
+
+    /* LatAm HUB */
+    (function () {
+      var r = rng(4242), N = 30, W = 600, H = 200;
+      var RT = [['Retailer A', '#2997ff'], ['Retailer B', '#bf5af2'], ['Retailer C', '#ff9f0a'], ['Retailer D', '#30d158']];
+      var ser = RT.map(function (_, k) { var p = 949 + k * 14, out = []; for (var i = 0; i < N; i++) { if (i === 9 + k * 2) p *= .9; if (i === 15 + k * 2) p /= .9; if (i === 24 - k) p *= .88; out.push(p * (1 + (r() - .5) * .006)); } return out; });
+      var all = [].concat.apply([], ser), mx = Math.max.apply(null, all) * 1.02, mn = Math.min.apply(null, all) * .98;
+      var lines = gridLines(W, H, 8, 8, '#2a2a2c', 3) + ser.map(function (sr, k) {
+        return '<path class="dl" pathLength="1" d="M' + sr.map(function (v, i) { return (i * W / (N - 1)).toFixed(1) + ',' + (8 + (1 - (v - mn) / (mx - mn)) * (H - 16)).toFixed(1); }).join(' L') + '" fill="none" stroke="' + RT[k][1] + '" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+      }).join('');
+      var n = 0, lad = '<div></div>' + hub.BR.map(function (b) { return '<div class="h"><i style="background:' + b.color + '"></i>' + b.name + (b.ours ? ' · ours' : '') + '</div>'; }).join('');
+      hub.BANDS.forEach(function (bd, ri) {
+        lad += '<div class="b">' + bd + '</div>';
+        for (var c = 0; c < 4; c++) lad += '<div class="c">' + hub.LADDER[ri * 4 + c].map(function (x) { return '<div class="s' + (hub.BR[c].ours ? ' o' : '') + '" style="--i:' + (n++) + '"><b>' + x[0] + '</b><span>$' + fmt.format(x[1]) + '</span></div>'; }).join('') + '</div>';
+      });
+      var MV = [['Orbis Ring 65', 'Retailer C', '−12%', 'dn', 819], ['Lumen Lumo 77', 'Retailer A', '−8%', 'dn', 1499], ['Kestrel K8 75', 'Retailer B', 'New', 'nw', 1249], ['Kestrel K6 50', 'Retailer D', 'New', 'nw', 529], ['Lumen Lumo 55', 'Retailer A', '+5%', 'up', 699]];
+      $('#scrHub').innerHTML = wbar('LatAm HUB', 'Updated 05:40 · sample data') +
+        '<div class="wbody">' + side('Boards', ['Today', 'Price board', 'Price trends', 'Launch radar', 'Weekly brief', 'Ask HUB'], 1) +
+        '<div class="smain"><div class="shead"><h4>Price board</h4><span class="chipset"><span>Mexico</span><span>TVs</span><span>Last 30 days</span></span></div>' +
+        '<div class="k4">' + kc('Price moves', 37, { d: '+9 vs last week' }) + kc('New listings', 5, { d: '+2 vs last week' }) + kc('Promotions live', 12, { d: '−3 vs last week', neg: true }) + kc('Average discount', 8.4, { suf: '%', dec: 1, d: '+1.2 pts' }) + '</div>' +
+        '<div class="grid-hub"><div class="cardx"><p class="ch">Price ladder<small>Matched by tier, then price</small></p><div class="lad">' + lad + '</div></div>' +
+        '<div class="col" style="grid-template-rows:auto minmax(0,1fr)"><div class="cardx"><p class="ch">This week’s moves</p>' + MV.map(function (m) { return '<div class="mv"><div><b>' + m[0] + '</b><small>' + m[1] + '</small></div><span class="c ' + m[3] + '">' + m[2] + '</span><span class="p">$' + fmt.format(m[4]) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="cardx"><p class="ch">Kestrel K8 65 · four retailers<small>' + RT.map(function (x) { return '<b><i style="background:' + x[1] + '"></i>' + x[0].slice(-1) + '</b>'; }).join('') + '</small></p><svg class="fill" viewBox="0 0 600 200" preserveAspectRatio="none">' + lines + '</svg></div></div>' +
+        '</div></div></div>';
+    })();
+
+    /* Marketplace */
+    (function () {
+      var d = mkt.data('MX'), B = mkt.BRANDS, N = d.share.length, W = 960, H = 340;
+      var acc = new Array(N).fill(0), st = B.map(function (_, k) { acc = acc.map(function (v, i) { return v + d.share[i][k]; }); return acc.slice(); });
+      function pt(v, i) { return [i * W / (N - 1), 4 + (1 - v) * (H - 8)]; }
+      var svg = grads('hm', B.map(function (b) { return b.color; }), .92, .6);
+      for (var k = B.length - 1; k >= 0; k--) svg += '<path class="da" d="' + band(st[k].map(pt), (k ? st[k - 1] : new Array(N).fill(0)).map(pt)) + '" fill="url(#hm' + k + ')"/>';
+      var last = d.share[N - 1];
+      $('#scrMkt').innerHTML = wbar('Marketplace Analytics', 'Updated 00:40 · sample data') +
+        '<div class="wbody">' + side('Market', ['Overview', 'Brand share', 'Models', 'Price bands', 'Custom board'], 1) +
+        '<div class="smain"><div class="shead"><h4>Brand share</h4><span class="sub">Mexico · last 18 months</span><span class="ps"><span class="on">MX</span><span>BR</span><span>CO</span><span>CL</span></span></div>' +
+        '<div class="k4">' + kc('Units, last 30 days', d.units) + kc('Sales, USD', +(d.sales / 1e6).toFixed(1), { pre: '$', suf: 'M', dec: 1 }) + kc('Average price', d.asp, { pre: '$' }) +
+        '<div class="kc"><p class="l">Leader</p><p class="v">' + B[d.lead].name + '</p><p class="d">' + Math.round(last[d.lead] * 100) + '% share</p></div></div>' +
+        '<div class="grid-mkt"><div class="cardx"><p class="ch">Share of units, by brand<small>' + B.map(function (b, k) { return '<b><i style="background:' + b.color + '"></i>' + b.name + ' ' + Math.round(last[k] * 100) + '%</b>'; }).join('') + '</small></p><svg class="fill" viewBox="0 0 960 340" preserveAspectRatio="none">' + svg + '</svg></div>' +
+        '<div class="cardx"><p class="ch">Top models</p><table class="tbl"><tr><th>Model</th><th class="r">Units</th><th class="r">Δ</th><th class="r">Trend</th></tr>' +
+        d.models.map(function (m) { var b = B[m.b]; return '<tr><td><b>' + b.name + '</b> ' + m.m + '</td><td class="r">' + fmt.format(m.u) + '</td><td class="r ' + (m.d >= 0 ? 'up' : 'dn') + '">' + (m.d >= 0 ? '+' : '') + m.d.toFixed(1) + '%</td><td class="r">' + spark(m.s, b.color, 86, 22) + '</td></tr>'; }).join('') +
+        '</table></div></div></div></div>';
+    })();
+
+    function counts(scr) {
+      $$('.v[data-to]', scr).forEach(function (el) {
+        var to = +el.getAttribute('data-to'), dec = +el.getAttribute('data-dec'), pre = el.getAttribute('data-pre'), suf = el.getAttribute('data-suf');
+        tween(1400, function (t) { var v = to * easeOut(t); el.textContent = pre + (dec ? v.toFixed(dec) : fmt.format(Math.round(v))) + suf; });
+      });
+    }
+    var cur = 0, timer = null, running = false, seg = $('#heroSeg'), btns = $$('button', seg), api;
+    function show(i) {
+      cur = i;
+      screens.forEach(function (sc, j) { sc.classList.toggle('on', j === i); if (j !== i) sc.classList.remove('live'); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { screens[i].classList.add('live'); counts(screens[i]); }); });
+      cap.innerHTML = CAPS[i];
+      btns.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === i)); });
+      if (api) api.place();
+      schedule();
+    }
+    function schedule() { clearTimeout(timer); if (running && !reduce) timer = setTimeout(function () { show((cur + 1) % screens.length); }, 7000); }
+    api = segmented(seg, function (b) { show(+b.getAttribute('data-i')); });
+    var first = true;
+    function setRunning(on) {
+      running = on;
+      if (on && first) { first = false; show(0); } else schedule();
+    }
+    document.addEventListener('visibilitychange', function () { setRunning(!document.hidden && heroVisible); });
+    var heroVisible = false;
+    return { visible: function (v) { heroVisible = v; setRunning(v && !document.hidden); } };
   })();
 
   /* ---------- scroll reveal + one-time starters ---------- */
@@ -486,20 +549,16 @@
     $$('.count', el).forEach(function (c) { if (!c.dataset.done) { c.dataset.done = 1; countUp(c); } });
   }
   var targets = $$('.reveal');
-  var deviceSeen = false;
   if (!('IntersectionObserver' in window) || reduce) {
     targets.forEach(onIn);
-    gate.play();
+    hero.visible(true);
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { onIn(e.target); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
     targets.forEach(function (t) { io.observe(t); });
-    var dio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && e.intersectionRatio > 0.35 && !deviceSeen) { deviceSeen = true; setTimeout(gate.play, 350); dio.disconnect(); }
-      });
-    }, { threshold: [0.35, 0.5] });
-    dio.observe(device);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { hero.visible(e.isIntersecting); });
+    }, { threshold: 0.25 }).observe(device);
   }
 })();
